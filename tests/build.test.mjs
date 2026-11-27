@@ -107,6 +107,18 @@ for (const p of pages) {
     assert.ok(map.includes('src="https://www.google.com/maps?q=') && map.includes('output=embed'), map);
     assert.ok(map.includes('loading="lazy"') && /title="[^"]+"/.test(map), 'bản đồ tải chậm và có tiêu đề');
   });
+
+  test(`${p.file}: cụm nút liên hệ nổi bên phải: Gọi điện, Zalo OA, Email (có nhãn đọc màn hình)`, () => {
+    const html = read(p.file);
+    const nav = html.match(/<nav[^>]*class="fixed bottom-5[^"]*"[^>]*>(.*?)<\/nav>/s);
+    assert.ok(nav, 'không thấy cụm nút nổi');
+    const links = [...nav[1].matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
+    assert.equal(links.length, 3);
+    assert.ok(links[0].includes('href="tel:+84904575302"'), links[0]);
+    assert.ok(links[1].includes('href="https://zalo.me/2475359175962056075"') && links[1].includes('target="_blank"'), links[1]);
+    assert.ok(links[2].includes('href="mailto:admin@vovsmart.net"'), links[2]);
+    for (const a of links) assert.match(a, /aria-label="[^"]+"/);
+  });
 }
 
 test('logo dùng link https://www.vovsmart.net/picture/VOVH.png (menu, chân trang, dữ liệu có cấu trúc)', () => {

@@ -28,6 +28,8 @@ export const SITE = {
   phoneDisplay: { en: '+84 904 575 302', vi: '0904 575 302' } as Record<Lang, string>,
   // Cùng số điện thoại dùng cho Zalo và WhatsApp
   zalo: 'https://zalo.me/0904575302',
+  // Zalo Official Account "VOVsmart" (nút Zalo nổi ở góc phải màn hình)
+  zaloOA: 'https://zalo.me/2475359175962056075',
   whatsapp: 'https://wa.me/84904575302',
   websites: [
     { url: 'https://www.vovsmart.net', label: 'vovsmart.net', note: { en: 'factory', vi: 'nhà máy' } },
@@ -103,6 +105,8 @@ export interface Dictionary {
       captchaRefresh: string; captchaError: string;
     };
   };
+  /** Cụm nút liên hệ nổi ở góc dưới bên phải */
+  quickContact: { label: string; call: string; zalo: string; email: string };
   footer: { rights: string; tags: string[] };
 }
 
@@ -282,6 +286,12 @@ export const content: Record<Lang, Dictionary> = {
         captchaError: 'The security code is incorrect or has expired. A new code is shown – please try again.',
       },
     },
+    quickContact: {
+      label: 'Quick contact',
+      call: 'Call +84 904 575 302',
+      zalo: 'Chat with VOVsmart on Zalo',
+      email: 'Email admin@vovsmart.net',
+    },
     footer: {
       rights: '© 2026 VOV Smart Technology JSC. All rights reserved.',
       tags: ['Digitalization', 'Automation', 'Smart Factory'],
@@ -452,6 +462,12 @@ export const content: Record<Lang, Dictionary> = {
         captchaRefresh: 'Đổi mã khác',
         captchaError: 'Mã bảo mật không đúng hoặc đã hết hạn. Đã hiện mã mới, vui lòng nhập lại.',
       },
+    },
+    quickContact: {
+      label: 'Liên hệ nhanh',
+      call: 'Gọi 0904 575 302',
+      zalo: 'Nhắn tin Zalo VOVsmart',
+      email: 'Gửi email tới admin@vovsmart.net',
     },
     footer: {
       rights: '© 2026 VOV Smart Technology JSC. Bảo lưu mọi quyền.',
