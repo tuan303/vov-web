@@ -7,7 +7,7 @@ const tip =
 const button =
   'group relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full text-white shadow-lg ring-2 ring-white transition-transform hover:scale-110 focus-visible:scale-110 focus-visible:outline-none focus-visible:ring-4';
 
-/** Cụm nút liên hệ nổi, cố định ở góc dưới bên phải: Gọi điện, Zalo OA, Email. Không cần JavaScript. */
+/** Cụm nút liên hệ nổi, cố định ở góc dưới bên phải: Gọi điện, Zalo (số 0904 575 302), Email. Không cần JavaScript. */
 export default function QuickContact({ t }: { t: Dictionary }) {
   const q = t.quickContact;
   return (
@@ -22,7 +22,7 @@ export default function QuickContact({ t }: { t: Dictionary }) {
         </li>
         <li>
           <a
-            href={SITE.zaloOA}
+            href={SITE.zalo}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={q.zalo}

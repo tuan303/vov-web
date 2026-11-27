@@ -26,10 +26,8 @@ export const SITE = {
   phoneE164: '+84904575302',
   phoneSchema: '+84 904 575 302',
   phoneDisplay: { en: '+84 904 575 302', vi: '0904 575 302' } as Record<Lang, string>,
-  // Cùng số điện thoại dùng cho Zalo và WhatsApp
+  // Cùng số điện thoại dùng cho Zalo và WhatsApp (cả nút Zalo nổi ở góc phải màn hình)
   zalo: 'https://zalo.me/0904575302',
-  // Zalo Official Account "VOVsmart" (nút Zalo nổi ở góc phải màn hình)
-  zaloOA: 'https://zalo.me/2475359175962056075',
   whatsapp: 'https://wa.me/84904575302',
   websites: [
     { url: 'https://www.vovsmart.net', label: 'vovsmart.net', note: { en: 'factory', vi: 'nhà máy' } },
@@ -289,7 +287,7 @@ export const content: Record<Lang, Dictionary> = {
     quickContact: {
       label: 'Quick contact',
       call: 'Call +84 904 575 302',
-      zalo: 'Chat with VOVsmart on Zalo',
+      zalo: 'Chat on Zalo: +84 904 575 302',
       email: 'Email admin@vovsmart.net',
     },
     footer: {
@@ -466,7 +464,7 @@ export const content: Record<Lang, Dictionary> = {
     quickContact: {
       label: 'Liên hệ nhanh',
       call: 'Gọi 0904 575 302',
-      zalo: 'Nhắn tin Zalo VOVsmart',
+      zalo: 'Nhắn Zalo 0904 575 302',
       email: 'Gửi email tới admin@vovsmart.net',
     },
     footer: {
