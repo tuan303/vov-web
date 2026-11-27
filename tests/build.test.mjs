@@ -41,7 +41,7 @@ for (const p of pages) {
     assert.equal(h1s.length, 1, 'đúng một thẻ H1');
     assert.equal(decode(h1s[0][2]), p.h1);
     assert.ok(!/sr-only/.test(h1s[0][1]), 'H1 không bị ẩn');
-    assert.ok(html.includes('id="services"') && html.includes('id="projects"') && html.includes('id="contact"'));
+    assert.ok(html.includes('id="services"') && html.includes('id="projects"') && html.includes('id="management"'));
     assert.ok(!html.includes('<div id="root"></div>'), 'không còn trang rỗng chờ JavaScript');
     assert.ok(!/class="[^"]*\breveal\b/.test(html), 'không còn hiệu ứng ẩn nội dung chờ cuộn');
   });
@@ -75,17 +75,14 @@ for (const p of pages) {
     assert.deepEqual(missing, []);
   });
 
-  test(`${p.file}: ảnh có mô tả (alt), ô nhập có nhãn, biểu mẫu gửi được khi tắt JavaScript`, () => {
+  test(`${p.file}: ảnh có mô tả (alt); đã bỏ phần "Liên hệ" (Get in Touch), nút Liên hệ mở email`, () => {
     const html = read(p.file);
     const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
     assert.ok(imgs.length >= 9);
     for (const img of imgs) assert.match(img, /alt="[^"]+"/);
-    const ids = [...html.matchAll(/<(?:input|textarea)[^>]*\bid="([^"]+)"/g)].map((m) => m[1]);
-    for (const id of ids) assert.ok(html.includes(`for="${id}"`), `ô ${id} thiếu nhãn`);
-    const form = html.match(/<form id="contact-form"[^>]*>/)[0];
-    assert.ok(form.includes('method="post"') && form.includes('action="/api/sendInquiry"'), form);
-    assert.ok(html.includes(`name="lang" value="${p.lang}"`));
-    assert.ok(html.includes('id="contact-sent"') && html.includes('id="contact-failed"'));
+    assert.ok(!html.includes('id="contact"') && !html.includes('<form'), 'vẫn còn phần Liên hệ / biểu mẫu');
+    assert.ok(!html.includes('href="#contact"'), 'còn liên kết tới #contact');
+    assert.ok(html.includes('href="mailto:admin@vovsmart.net"'));
   });
 }
 

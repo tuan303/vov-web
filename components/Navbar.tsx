@@ -41,7 +41,7 @@ export default function Navbar({ lang, t }: { lang: Lang; t: Dictionary }) {
           </a>
 
           <a
-            href="#contact"
+            href={`mailto:${SITE.email}`}
             className="px-4 sm:px-5 py-2.5 rounded-full bg-primary text-white font-bold text-sm hover:opacity-90 transition-opacity whitespace-nowrap"
           >
             {t.nav.contact}

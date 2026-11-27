@@ -12,7 +12,7 @@ export type Lang = 'en' | 'vi';
 export const LANGS: Lang[] = ['en', 'vi'];
 
 /** Ngày cập nhật nội dung gần nhất – dùng cho sitemap.xml */
-export const CONTENT_UPDATED = '2026-10-02';
+export const CONTENT_UPDATED = '2026-11-27';
 
 export const SITE = {
   origin: 'https://www.vovsmart.net',
@@ -82,15 +82,6 @@ export interface Dictionary {
     items: ProjectRef[]; vendorsTitle: string;
   };
   team: { eyebrow: string; title: string; contactLabel: string; members: Member[] };
-  contact: {
-    title: string; taxLabel: string;
-    emailLabel: string; phoneLabel: string; addressLabel: string;
-    form: {
-      name: string; namePlaceholder: string; email: string; emailPlaceholder: string;
-      message: string; messagePlaceholder: string; honeypot: string;
-      submit: string; sending: string; success: string; error: string;
-    };
-  };
   footer: { rights: string; tags: string[] };
 }
 
@@ -241,26 +232,6 @@ export const content: Record<Lang, Dictionary> = {
         { initial: 'N', role: 'Sales Manager', bio: 'Leads sales strategy, customer engagement, and partner development.' },
       ],
     },
-    contact: {
-      title: 'Get in Touch',
-      taxLabel: 'Tax code',
-      emailLabel: 'Email us',
-      phoneLabel: 'Call us',
-      addressLabel: 'Visit us',
-      form: {
-        name: 'Name',
-        namePlaceholder: 'Your name',
-        email: 'Email',
-        emailPlaceholder: 'your@email.com',
-        message: 'Message',
-        messagePlaceholder: 'How can we help?',
-        honeypot: 'Leave this field empty',
-        submit: 'Send Inquiry',
-        sending: 'Sending…',
-        success: 'Your inquiry has been sent. We will contact you soon.',
-        error: 'We could not send your inquiry. Please try again later or email admin@vovsmart.net.',
-      },
-    },
     footer: {
       rights: '© 2026 VOV Smart Technology JSC. All rights reserved.',
       tags: ['Digitalization', 'Automation', 'Smart Factory'],
@@ -402,26 +373,6 @@ export const content: Record<Lang, Dictionary> = {
         { initial: 'P', role: 'Trưởng phòng Kỹ thuật', bio: 'Quản lý triển khai kỹ thuật, chất lượng kỹ thuật và bàn giao dự án.' },
         { initial: 'N', role: 'Trưởng phòng Kinh doanh', bio: 'Dẫn dắt chiến lược kinh doanh, chăm sóc khách hàng và phát triển đối tác.' },
       ],
-    },
-    contact: {
-      title: 'Liên hệ với chúng tôi',
-      taxLabel: 'Mã số thuế',
-      emailLabel: 'Email',
-      phoneLabel: 'Điện thoại',
-      addressLabel: 'Địa chỉ',
-      form: {
-        name: 'Họ và tên',
-        namePlaceholder: 'Họ và tên của bạn',
-        email: 'Email',
-        emailPlaceholder: 'email@congty.com',
-        message: 'Nội dung',
-        messagePlaceholder: 'Chúng tôi có thể hỗ trợ gì cho bạn?',
-        honeypot: 'Để trống ô này',
-        submit: 'Gửi yêu cầu',
-        sending: 'Đang gửi…',
-        success: 'Yêu cầu của bạn đã được gửi. Chúng tôi sẽ liên hệ lại sớm.',
-        error: 'Chưa gửi được yêu cầu. Vui lòng thử lại sau hoặc gửi email tới admin@vovsmart.net.',
-      },
     },
     footer: {
       rights: '© 2026 VOV Smart Technology JSC. Bảo lưu mọi quyền.',

@@ -6,7 +6,6 @@ import MissionVision from './components/MissionVision';
 import Services from './components/Services';
 import Projects from './components/Projects';
 import Team from './components/Team';
-import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 /** Toàn bộ trang – được dựng sẵn thành HTML tĩnh lúc build (không chạy React trên trình duyệt) */
@@ -29,7 +28,6 @@ export default function App({ lang }: { lang: Lang }) {
           <Services t={t} />
           <Projects t={t} />
           <Team t={t} />
-          <Contact lang={lang} t={t} />
         </main>
         <Footer lang={lang} t={t} />
       </div>
