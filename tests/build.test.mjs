@@ -97,6 +97,16 @@ for (const p of pages) {
     assert.ok(html.includes('id="contact-badcode"'));
     assert.ok(html.includes('data-msg-captcha='));
   });
+
+  test(`${p.file}: thông tin liên hệ có Zalo, WhatsApp, 2 website và bản đồ Google Maps`, () => {
+    const html = read(p.file);
+    assert.ok(html.includes('href="tel:+84904575302"'));
+    assert.ok(html.includes('href="https://zalo.me/0904575302"') && html.includes('href="https://wa.me/84904575302"'));
+    assert.ok(html.includes('href="https://www.vovsmart.net"') && html.includes('href="https://vovsmart.vn"'));
+    const map = html.match(/<iframe[^>]*>/)?.[0] ?? '';
+    assert.ok(map.includes('src="https://www.google.com/maps?q=') && map.includes('output=embed'), map);
+    assert.ok(map.includes('loading="lazy"') && /title="[^"]+"/.test(map), 'bản đồ tải chậm và có tiêu đề');
+  });
 }
 
 test('logo dùng link https://www.vovsmart.net/picture/VOVH.png (menu, chân trang, dữ liệu có cấu trúc)', () => {

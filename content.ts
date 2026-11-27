@@ -26,10 +26,19 @@ export const SITE = {
   phoneE164: '+84904575302',
   phoneSchema: '+84 904 575 302',
   phoneDisplay: { en: '+84 904 575 302', vi: '0904 575 302' } as Record<Lang, string>,
+  // Cùng số điện thoại dùng cho Zalo và WhatsApp
+  zalo: 'https://zalo.me/0904575302',
+  whatsapp: 'https://wa.me/84904575302',
+  websites: [
+    { url: 'https://www.vovsmart.net', label: 'vovsmart.net', note: { en: 'factory', vi: 'nhà máy' } },
+    { url: 'https://vovsmart.vn', label: 'vovsmart.vn', note: { en: 'building', vi: 'tòa nhà' } },
+  ] as { url: string; label: string; note: Record<Lang, string> }[],
   address: {
     en: '36 Nguyen Dong Chi, Tu Liem, Hanoi, Vietnam',
     vi: '36 Nguyễn Đổng Chi, Từ Liêm, Hà Nội',
   } as Record<Lang, string>,
+  // Địa chỉ dùng để tìm trên Google Maps (bản đồ trong phần Liên hệ)
+  mapQuery: '36 Nguyễn Đổng Chi, Từ Liêm, Hà Nội, Việt Nam',
   // Dữ liệu có cấu trúc (schema.org) dùng một dạng địa chỉ thống nhất
   schemaAddress: {
     streetAddress: '36 Nguyen Dong Chi, Tu Liem',
@@ -84,7 +93,8 @@ export interface Dictionary {
   team: { eyebrow: string; title: string; contactLabel: string; members: Member[] };
   contact: {
     title: string; taxLabel: string;
-    emailLabel: string; phoneLabel: string; addressLabel: string;
+    emailLabel: string; phoneLabel: string; websiteLabel: string; addressLabel: string;
+    mapTitle: string; mapOpen: string;
     form: {
       name: string; namePlaceholder: string; email: string; emailPlaceholder: string;
       message: string; messagePlaceholder: string; honeypot: string;
@@ -247,8 +257,11 @@ export const content: Record<Lang, Dictionary> = {
       title: 'Get in Touch',
       taxLabel: 'Tax code',
       emailLabel: 'Email us',
-      phoneLabel: 'Call us',
+      phoneLabel: 'Call us / Zalo / WhatsApp',
+      websiteLabel: 'Website',
       addressLabel: 'Visit us',
+      mapTitle: 'Map: VOV Smart office, 36 Nguyen Dong Chi, Tu Liem, Hanoi',
+      mapOpen: 'Open in Google Maps',
       form: {
         name: 'Name',
         namePlaceholder: 'Your name',
@@ -415,8 +428,11 @@ export const content: Record<Lang, Dictionary> = {
       title: 'Liên hệ với chúng tôi',
       taxLabel: 'Mã số thuế',
       emailLabel: 'Email',
-      phoneLabel: 'Điện thoại',
+      phoneLabel: 'Điện thoại / Zalo / WhatsApp',
+      websiteLabel: 'Website',
       addressLabel: 'Địa chỉ',
+      mapTitle: 'Bản đồ: văn phòng VOV Smart, 36 Nguyễn Đổng Chi, Từ Liêm, Hà Nội',
+      mapOpen: 'Mở Google Maps',
       form: {
         name: 'Họ và tên',
         namePlaceholder: 'Họ và tên của bạn',

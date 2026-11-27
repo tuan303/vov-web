@@ -4,11 +4,16 @@ import { Icon } from '../icons';
 const inputClass =
   'w-full bg-white/5 border border-white/20 rounded-xl p-4 text-white placeholder:text-slate-400 focus:ring-2 focus:ring-accent focus:border-accent outline-none';
 const labelClass = 'block text-xs font-bold uppercase text-slate-300 mb-2';
+const chipClass =
+  'rounded-full border border-white/25 px-2.5 py-0.5 text-xs font-bold text-slate-200 hover:bg-white/10 hover:text-white transition-colors';
 /** Ảnh mã bảo mật do máy chủ tự sinh (api/sendInquiry.ts), mỗi lần tải là một mã mới */
 const CAPTCHA_SRC = '/api/sendInquiry?captcha=1';
 
 export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
   const f = t.contact.form;
+  const mapQuery = encodeURIComponent(SITE.mapQuery);
+  const mapEmbed = `https://www.google.com/maps?q=${mapQuery}&hl=${lang}&z=16&output=embed`;
+  const mapLink = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
   return (
     <section className="py-20 md:py-24 px-4 sm:px-6 bg-white scroll-mt-24" id="contact" aria-labelledby="contact-title">
       <div className="max-w-7xl mx-auto">
@@ -43,9 +48,40 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
                   </span>
                   <span>
                     <span className="block text-xs text-slate-300 uppercase font-bold">{t.contact.phoneLabel}</span>
-                    <a href={`tel:${SITE.phoneE164}`} className="font-bold hover:underline">
-                      {SITE.phoneDisplay[lang]}
-                    </a>
+                    <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                      <a href={`tel:${SITE.phoneE164}`} className="font-bold hover:underline">
+                        {SITE.phoneDisplay[lang]}
+                      </a>
+                      <a href={SITE.zalo} target="_blank" rel="noopener noreferrer" className={chipClass}>
+                        Zalo
+                      </a>
+                      <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className={chipClass}>
+                        WhatsApp
+                      </a>
+                    </span>
+                  </span>
+                </li>
+                <li className="flex items-center gap-6">
+                  <span className="w-12 h-12 shrink-0 bg-white/10 rounded-xl flex items-center justify-center">
+                    <Icon name="language" className="w-6 h-6 text-accent" />
+                  </span>
+                  <span>
+                    <span className="block text-xs text-slate-300 uppercase font-bold">{t.contact.websiteLabel}</span>
+                    {SITE.websites.map((site) => {
+                      const external = site.url !== SITE.origin;
+                      return (
+                        <span key={site.url} className="block">
+                          <a
+                            href={site.url}
+                            {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+                            className="font-bold hover:underline"
+                          >
+                            {site.label}
+                          </a>
+                          <span className="text-slate-300"> ({site.note[lang]})</span>
+                        </span>
+                      );
+                    })}
                   </span>
                 </li>
                 <li className="flex items-center gap-6">
@@ -54,10 +90,30 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
                   </span>
                   <span>
                     <span className="block text-xs text-slate-300 uppercase font-bold">{t.contact.addressLabel}</span>
-                    <span className="font-bold">{SITE.address[lang]}</span>
+                    <span className="block font-bold">{SITE.address[lang]}</span>
+                    <a
+                      href={mapLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-block text-sm font-semibold text-slate-300 underline underline-offset-2 hover:text-white"
+                    >
+                      {t.contact.mapOpen} ↗
+                    </a>
                   </span>
                 </li>
               </ul>
+
+              {/* Bản đồ Google Maps: chỉ tải khi khách cuộn tới gần (không làm chậm trang) */}
+              <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+                <iframe
+                  title={t.contact.mapTitle}
+                  src={mapEmbed}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="block w-full h-64 md:h-72 border-0"
+                ></iframe>
+              </div>
             </div>
 
             <form
