@@ -44,6 +44,12 @@ Các file `components/About.tsx`, `CoreValues.tsx`, `Expertise.tsx` và thư m�
 Giữ nguyên như trước: `MS_GRAPH_TENANT_ID`, `MS_GRAPH_CLIENT_ID`, `MS_GRAPH_CLIENT_SECRET`, `MS_GRAPH_SENDER`, `CONTACT_RECIPIENT`.
 Biểu mẫu có ô bẫy chống thư rác: thư do máy tự động gửi bị bỏ qua, không tốn lượt gửi email.
 
+### Chống thư rác, thư lừa đảo
+
+- **Mã bảo mật (security check):** máy chủ tự sinh ảnh 6 ký tự (`/api/sendInquiry?captcha=1`), khách phải nhập đúng mới gửi được (không phân biệt hoa/thường). Mỗi mã chỉ thử được một lần và hết hạn sau 20 phút; nút ↻ cạnh ảnh để đổi mã khác.
+- Khoá ký mã: tự suy ra từ `MS_GRAPH_CLIENT_SECRET`, không cần cài thêm. Muốn dùng khoá riêng thì thêm biến `CAPTCHA_SECRET` (chuỗi ngẫu nhiên dài) trên Vercel.
+- Tên người gửi không được chứa liên kết; liên kết trong nội dung bị vô hiệu hoá (`https://` → `hxxps://`, `www.` → `www[.]`) và thư nhận được có dòng cảnh báo không bấm liên kết, không cung cấp mật khẩu.
+
 ## Lệnh (chỉ cần khi chạy trên máy, cần Node.js 20 trở lên)
 
 ```bash

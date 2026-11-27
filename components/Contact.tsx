@@ -4,6 +4,8 @@ import { Icon } from '../icons';
 const inputClass =
   'w-full bg-white/5 border border-white/20 rounded-xl p-4 text-white placeholder:text-slate-400 focus:ring-2 focus:ring-accent focus:border-accent outline-none';
 const labelClass = 'block text-xs font-bold uppercase text-slate-300 mb-2';
+/** Ảnh mã bảo mật do máy chủ tự sinh (api/sendInquiry.ts), mỗi lần tải là một mã mới */
+const CAPTCHA_SRC = '/api/sendInquiry?captcha=1';
 
 export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
   const f = t.contact.form;
@@ -66,6 +68,7 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
               data-msg-sending={f.sending}
               data-msg-success={f.success}
               data-msg-error={f.error}
+              data-msg-captcha={f.captchaError}
             >
               <input type="hidden" name="lang" value={lang} />
               {/* Ô bẫy chống thư rác: người thật không nhìn thấy nên luôn để trống */}
@@ -114,6 +117,52 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
                   placeholder={f.messagePlaceholder}
                 ></textarea>
               </div>
+
+              {/* Mã bảo mật (security check): chặn máy tự động gửi thư rác, thư lừa đảo */}
+              <div>
+                <label htmlFor="contact-code" className={labelClass}>{f.captcha}</label>
+                <div className="flex items-stretch gap-3 mb-3">
+                  <div className="flex-1 min-w-0 flex items-center justify-center h-[70px] rounded-xl bg-[#eef0f2] overflow-hidden">
+                    <img
+                      data-captcha-image
+                      src={CAPTCHA_SRC}
+                      alt={f.captchaAlt}
+                      width={220}
+                      height={70}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-[70px] w-auto max-w-full"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    data-captcha-refresh
+                    title={f.captchaRefresh}
+                    aria-label={f.captchaRefresh}
+                    className="hidden shrink-0 w-12 items-center justify-center rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 transition-colors"
+                  >
+                    <Icon name="refresh" className="w-6 h-6 text-accent" />
+                  </button>
+                </div>
+                <input
+                  id="contact-code"
+                  name="captcha"
+                  type="text"
+                  required
+                  minLength={6}
+                  maxLength={6}
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  aria-describedby="contact-code-hint"
+                  className={inputClass + ' uppercase tracking-[0.3em] placeholder:normal-case placeholder:tracking-normal'}
+                  placeholder={f.captchaPlaceholder}
+                />
+                <p id="contact-code-hint" className="mt-2 rounded-lg bg-white/5 px-3 py-2 text-sm text-slate-300">
+                  {f.captchaHint}
+                </p>
+              </div>
+
               <button
                 type="submit"
                 className="w-full bg-accent-ink hover:bg-[#0052AB] disabled:opacity-60 disabled:cursor-not-allowed p-4 rounded-xl font-bold transition-colors"
@@ -141,6 +190,12 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
                 className="hidden target:block rounded-xl border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm font-semibold text-red-100"
               >
                 {f.error}
+              </p>
+              <p
+                id="contact-badcode"
+                className="hidden target:block rounded-xl border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm font-semibold text-red-100"
+              >
+                {f.captchaError}
               </p>
             </form>
           </div>

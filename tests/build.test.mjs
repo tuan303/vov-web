@@ -87,6 +87,16 @@ for (const p of pages) {
     assert.ok(html.includes(`name="lang" value="${p.lang}"`));
     assert.ok(html.includes('id="contact-sent"') && html.includes('id="contact-failed"'));
   });
+
+  test(`${p.file}: có ô mã bảo mật (ảnh do máy chủ tự sinh + ô nhập bắt buộc + thông báo khi sai)`, () => {
+    const html = read(p.file);
+    const img = html.match(/<img[^>]*data-captcha-image[^>]*>/)?.[0] ?? '';
+    assert.ok(img.includes('src="/api/sendInquiry?captcha=1"'), img);
+    const input = html.match(/<input[^>]*name="captcha"[^>]*>/)?.[0] ?? '';
+    assert.ok(input.includes('required') && input.includes('id="contact-code"'), input);
+    assert.ok(html.includes('id="contact-badcode"'));
+    assert.ok(html.includes('data-msg-captcha='));
+  });
 }
 
 test('logo dùng link https://www.vovsmart.net/picture/VOVH.png (menu, chân trang, dữ liệu có cấu trúc)', () => {

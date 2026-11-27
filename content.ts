@@ -12,7 +12,7 @@ export type Lang = 'en' | 'vi';
 export const LANGS: Lang[] = ['en', 'vi'];
 
 /** Ngày cập nhật nội dung gần nhất – dùng cho sitemap.xml */
-export const CONTENT_UPDATED = '2026-10-02';
+export const CONTENT_UPDATED = '2026-11-27';
 
 export const SITE = {
   origin: 'https://www.vovsmart.net',
@@ -56,7 +56,7 @@ export interface Member { initial: string; role: string; bio: string }
 export type IconKey =
   | 'factory' | 'apartment' | 'precision_manufacturing' | 'router' | 'security' | 'monitoring'
   | 'settings_input_component' | 'domain' | 'architecture' | 'arrow_forward' | 'assignment'
-  | 'mail' | 'call' | 'location_on' | 'visibility' | 'rocket_launch' | 'language';
+  | 'mail' | 'call' | 'location_on' | 'visibility' | 'rocket_launch' | 'language' | 'refresh';
 
 export interface Dictionary {
   meta: { title: string; description: string; ogLocale: string; ogImageAlt: string };
@@ -89,6 +89,8 @@ export interface Dictionary {
       name: string; namePlaceholder: string; email: string; emailPlaceholder: string;
       message: string; messagePlaceholder: string; honeypot: string;
       submit: string; sending: string; success: string; error: string;
+      captcha: string; captchaAlt: string; captchaPlaceholder: string; captchaHint: string;
+      captchaRefresh: string; captchaError: string;
     };
   };
   footer: { rights: string; tags: string[] };
@@ -259,6 +261,12 @@ export const content: Record<Lang, Dictionary> = {
         sending: 'Sending…',
         success: 'Your inquiry has been sent. We will contact you soon.',
         error: 'We could not send your inquiry. Please try again later or email admin@vovsmart.net.',
+        captcha: 'Security check',
+        captchaAlt: 'Security code: 6 characters',
+        captchaPlaceholder: 'Enter the 6 characters above',
+        captchaHint: 'Please enter the characters you see in the box above (not case-sensitive).',
+        captchaRefresh: 'Show a new code',
+        captchaError: 'The security code is incorrect or has expired. A new code is shown – please try again.',
       },
     },
     footer: {
@@ -421,6 +429,12 @@ export const content: Record<Lang, Dictionary> = {
         sending: 'Đang gửi…',
         success: 'Yêu cầu của bạn đã được gửi. Chúng tôi sẽ liên hệ lại sớm.',
         error: 'Chưa gửi được yêu cầu. Vui lòng thử lại sau hoặc gửi email tới admin@vovsmart.net.',
+        captcha: 'Mã bảo mật',
+        captchaAlt: 'Mã bảo mật gồm 6 ký tự',
+        captchaPlaceholder: 'Nhập 6 ký tự ở trên',
+        captchaHint: 'Vui lòng nhập đúng các ký tự bạn thấy trong khung phía trên (không phân biệt chữ hoa, chữ thường).',
+        captchaRefresh: 'Đổi mã khác',
+        captchaError: 'Mã bảo mật không đúng hoặc đã hết hạn. Đã hiện mã mới, vui lòng nhập lại.',
       },
     },
     footer: {
