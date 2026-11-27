@@ -1,6 +1,7 @@
 import { content, type Lang } from './content';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Partners from './components/Partners';
 import Overview from './components/Overview';
 import MissionVision from './components/MissionVision';
 import Services from './components/Services';
@@ -25,6 +26,7 @@ export default function App({ lang }: { lang: Lang }) {
         <Navbar lang={lang} t={t} />
         <Hero t={t} />
         <main id="main">
+          <Partners t={t} />
           <Overview t={t} />
           <MissionVision t={t} />
           <Services t={t} />

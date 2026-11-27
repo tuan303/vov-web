@@ -2,6 +2,16 @@
 // Nếu trình duyệt quá cũ hoặc tắt JavaScript, biểu mẫu vẫn gửi được theo cách thông thường.
 import './styles.css';
 
+// Menu điện thoại (thẻ details): đóng lại khi chọn một mục hoặc bấm ra ngoài
+document.querySelectorAll<HTMLDetailsElement>('details[data-menu]').forEach((menu) => {
+  menu.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) menu.open = false;
+  });
+  document.addEventListener('click', (event) => {
+    if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+  });
+});
+
 const form = document.getElementById('contact-form') as HTMLFormElement | null;
 
 if (form && typeof window.fetch === 'function') {

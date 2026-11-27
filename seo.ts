@@ -104,7 +104,7 @@ export function buildHead(lang: Lang): string {
     `<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">`,
     `<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">`,
     `<link rel="apple-touch-icon" href="/apple-touch-icon.png">`,
-    `<link rel="preload" as="image" type="image/webp" imagesrcset="${heroWebp}" imagesizes="(min-width: 1825px) 1825px, 100vw" fetchpriority="high">`,
+    `<link rel="preload" as="image" type="image/webp" imagesrcset="${heroWebp}" imagesizes="${SITE.images.heroSizes}" fetchpriority="high">`,
     `<script type="application/ld+json">${structuredData(lang)}</script>`,
   ];
   return lines.join('\n    ');

@@ -50,6 +50,8 @@ export const SITE = {
     heroWidths: [640, 800, 960, 1280, 1825],
     heroWidth: 1825,
     heroHeight: 862,
+    // Ảnh banner nằm trong khung rộng tối đa 1280px (trừ lề 2 bên)
+    heroSizes: '(min-width: 1280px) 1232px, calc(100vw - 32px)',
     og: '/images/og-image.jpg',
     // Logo lấy từ máy chủ tài liệu (www.vovsmart.net/picture/ → document.vovsmart.net/picture/).
     // Muốn đổi logo: thay file VOVH.png trên máy chủ tài liệu, không cần sửa code.
@@ -65,7 +67,11 @@ export interface Member { initial: string; role: string; bio: string }
 export type IconKey =
   | 'factory' | 'apartment' | 'precision_manufacturing' | 'router' | 'security' | 'monitoring'
   | 'settings_input_component' | 'domain' | 'architecture' | 'arrow_forward' | 'assignment'
-  | 'mail' | 'call' | 'location_on' | 'visibility' | 'rocket_launch' | 'language' | 'refresh';
+  | 'mail' | 'call' | 'location_on' | 'visibility' | 'rocket_launch' | 'language' | 'refresh'
+  | 'menu' | 'close' | 'check';
+
+/** Các tiêu chuẩn áp dụng khi thiết kế/thi công (hiện ở đầu trang và phần Dịch vụ) */
+export const STANDARDS = ['TCVN', 'IEC', 'ISA', 'IEEE', 'API', 'NFPA', 'DIN', 'ISO'];
 
 export interface Dictionary {
   meta: { title: string; description: string; ogLocale: string; ogImageAlt: string };
@@ -73,21 +79,27 @@ export interface Dictionary {
   nav: {
     label: string; homeLabel: string; logoAlt: string;
     items: { id: string; label: string }[];
-    contact: string; switchLabel: string; switchShort: string;
+    contact: string; switchLabel: string; switchShort: string; menu: string;
   };
-  hero: { title: string; lead: string; imageAlt: string; ctaServices: string; ctaProjects: string };
+  hero: {
+    eyebrow: string; title: string; lead: string; imageAlt: string;
+    ctaServices: string; ctaProjects: string; standardsLabel: string;
+  };
   overview: {
     eyebrow: string; title: string; paragraphs: string[];
+    profileTitle: string;
     facts: { label: string; value: string }[];
+    focusLabel: string; focus: string[];
     quote: string;
   };
   mission: { visionTitle: string; vision: string; missionTitle: string; missions: string[] };
   services: {
-    eyebrow: string; title: string; groups: ServiceGroup[];
-    complianceTitle: string; compliance: string; tags: string[];
+    eyebrow: string; title: string; lead: string; groups: ServiceGroup[];
+    complianceTitle: string; compliance: string;
+    standardsLabel: string; practicesLabel: string; tags: string[];
   };
   projects: {
-    eyebrow: string; title: string; intro: string; clientLabel: string;
+    eyebrow: string; title: string; intro: string; clientLabel: string; scopeLabel: string;
     items: ProjectRef[]; vendorsTitle: string;
   };
   team: { eyebrow: string; title: string; contactLabel: string; members: Member[] };
@@ -105,7 +117,10 @@ export interface Dictionary {
   };
   /** Cụm nút liên hệ nổi ở góc dưới bên phải */
   quickContact: { label: string; call: string; zalo: string; email: string };
-  footer: { rights: string; tags: string[] };
+  footer: {
+    about: string; companyTitle: string; contactTitle: string; exploreTitle: string;
+    rights: string; tags: string[];
+  };
 }
 
 const vendors = [
@@ -144,8 +159,10 @@ export const content: Record<Lang, Dictionary> = {
       contact: 'Contact Us',
       switchLabel: 'Xem bằng tiếng Việt',
       switchShort: 'VI',
+      menu: 'Menu',
     },
     hero: {
+      eyebrow: 'OT · IT system integrator · Hanoi, Vietnam',
       title: 'System integration for automation, smart buildings and smart factories',
       lead:
         'VOV Smart Technology JSC is a Vietnam-based engineering company connecting operational technology (OT) with information technology (IT) for industrial and commercial facilities.',
@@ -153,6 +170,7 @@ export const content: Record<Lang, Dictionary> = {
         'Illustration of smart building, digitalization (IIoT, AI, analytics) and smart factory systems, with control and safety systems, field instrumentation, IIoT software, consulting services and automation controllers',
       ctaServices: 'Our Services',
       ctaProjects: 'Project References',
+      standardsLabel: 'Engineered to',
     },
     overview: {
       eyebrow: 'Company Overview',
@@ -161,11 +179,15 @@ export const content: Record<Lang, Dictionary> = {
         'VOV Smart Technology JSC is a Vietnam-based technology and engineering company specializing in industrial automation, process control system integration, smart buildings, home building systems, smart factories, and facility control systems.',
         'We deliver end-to-end engineering and integration services that connect Operational Technology (OT) with Information Technology (IT), enabling safe, reliable, efficient operation and practical digitalization for industrial and commercial facilities.',
       ],
+      profileTitle: 'Company profile',
       facts: [
-        { label: 'Tax Code', value: SITE.taxId },
+        { label: 'Company', value: SITE.legalName },
+        { label: 'Tax code', value: SITE.taxId },
         { label: 'Address', value: SITE.address.en },
-        { label: 'Website', value: 'www.vovsmart.net' },
+        { label: 'Websites', value: 'vovsmart.net · vovsmart.vn' },
       ],
+      focusLabel: 'Focus areas',
+      focus: ['Industrial automation', 'Process control', 'Smart building', 'Smart factory', 'Digitalization'],
       quote: 'Connecting OT and IT for a smarter future',
     },
     mission: {
@@ -182,6 +204,7 @@ export const content: Record<Lang, Dictionary> = {
     services: {
       eyebrow: 'Our Core Services',
       title: 'Professional Automation & Smart Building Solutions',
+      lead: 'Four service lines that take a facility from field instruments and control systems to plant-wide data and digitalization.',
       groups: [
         {
           title: 'Industrial Automation & Process Control',
@@ -227,7 +250,9 @@ export const content: Record<Lang, Dictionary> = {
         },
       ],
       complianceTitle: 'Engineering Capability & Compliance',
-      compliance: 'Executing projects in compliance with TCVN, IEC, ISA, IEEE, API, NFPA, DIN, ISO.',
+      compliance: 'Every project is engineered and executed in compliance with national and international standards.',
+      standardsLabel: 'Standards',
+      practicesLabel: 'Engineering practices',
       tags: ['HAZOP', 'QA/QC', 'Cost Control'],
     },
     projects: {
@@ -236,6 +261,7 @@ export const content: Record<Lang, Dictionary> = {
       intro:
         'Our team experience covers Oil & Gas, Power, Chemicals, Manufacturing, smart building, home building, automation and digitalization projects.',
       clientLabel: 'Client',
+      scopeLabel: 'Scope',
       items: [
         { category: 'Railway & Transportation', name: 'Hanoi Metro Line 3', client: 'MRB | Thales / Alstom JV', scope: 'Telecom systems, ICS, ATS/SCADA, Power & BMS SCADA' },
         { category: 'Smart Office', name: 'Bosch Smart Lockers & Facility Management', client: 'Bosch Global Software Company', scope: '6000 smart lockers, HVAC, smart meeting room, security' },
@@ -291,6 +317,10 @@ export const content: Record<Lang, Dictionary> = {
       email: 'Email admin@vovsmart.net',
     },
     footer: {
+      about: 'Engineering and system integration for industrial automation, smart buildings and smart factories – connecting OT and IT for a smarter future.',
+      companyTitle: 'Company',
+      contactTitle: 'Contact',
+      exploreTitle: 'Explore',
       rights: '© 2026 VOV Smart Technology JSC. All rights reserved.',
       tags: ['Digitalization', 'Automation', 'Smart Factory'],
     },
@@ -321,8 +351,10 @@ export const content: Record<Lang, Dictionary> = {
       contact: 'Liên hệ',
       switchLabel: 'View in English',
       switchShort: 'EN',
+      menu: 'Menu',
     },
     hero: {
+      eyebrow: 'Tích hợp hệ thống OT · IT · Hà Nội, Việt Nam',
       title: 'Tích hợp hệ thống tự động hóa, tòa nhà thông minh và nhà máy thông minh',
       lead:
         'VOV Smart Technology JSC là công ty kỹ thuật tại Việt Nam, kết nối công nghệ vận hành (OT) với công nghệ thông tin (IT) cho nhà máy và công trình thương mại.',
@@ -330,6 +362,7 @@ export const content: Record<Lang, Dictionary> = {
         'Minh họa hệ thống tòa nhà thông minh, chuyển đổi số (IIoT, AI, phân tích dữ liệu) và nhà máy thông minh, cùng hệ thống điều khiển và an toàn, thiết bị đo lường hiện trường, phần mềm IIoT, dịch vụ tư vấn và bộ điều khiển tự động hóa',
       ctaServices: 'Dịch vụ của chúng tôi',
       ctaProjects: 'Dự án tiêu biểu',
+      standardsLabel: 'Thiết kế theo tiêu chuẩn',
     },
     overview: {
       eyebrow: 'Tổng quan công ty',
@@ -338,11 +371,15 @@ export const content: Record<Lang, Dictionary> = {
         'VOV Smart Technology JSC là công ty công nghệ và kỹ thuật tại Việt Nam, chuyên về tự động hóa công nghiệp, tích hợp hệ thống điều khiển quá trình, tòa nhà thông minh, hệ thống tự động hóa nhà ở, nhà máy thông minh và hệ thống điều khiển công trình.',
         'Chúng tôi cung cấp dịch vụ kỹ thuật và tích hợp trọn gói, kết nối Công nghệ vận hành (OT) với Công nghệ thông tin (IT), giúp nhà máy và công trình thương mại vận hành an toàn, tin cậy, hiệu quả và chuyển đổi số một cách thiết thực.',
       ],
+      profileTitle: 'Thông tin doanh nghiệp',
       facts: [
+        { label: 'Công ty', value: SITE.legalName },
         { label: 'Mã số thuế', value: SITE.taxId },
         { label: 'Địa chỉ', value: SITE.address.vi },
-        { label: 'Website', value: 'www.vovsmart.net' },
+        { label: 'Website', value: 'vovsmart.net · vovsmart.vn' },
       ],
+      focusLabel: 'Lĩnh vực',
+      focus: ['Tự động hóa công nghiệp', 'Điều khiển quá trình', 'Tòa nhà thông minh', 'Nhà máy thông minh', 'Chuyển đổi số'],
       quote: 'Kết nối OT và IT vì một tương lai thông minh hơn',
     },
     mission: {
@@ -359,6 +396,7 @@ export const content: Record<Lang, Dictionary> = {
     services: {
       eyebrow: 'Dịch vụ cốt lõi',
       title: 'Giải pháp tự động hóa và tòa nhà thông minh chuyên nghiệp',
+      lead: 'Bốn mảng dịch vụ đưa công trình đi từ thiết bị hiện trường, hệ thống điều khiển đến dữ liệu toàn nhà máy và chuyển đổi số.',
       groups: [
         {
           title: 'Tự động hóa công nghiệp và điều khiển quá trình',
@@ -404,7 +442,9 @@ export const content: Record<Lang, Dictionary> = {
         },
       ],
       complianceTitle: 'Năng lực kỹ thuật và tuân thủ tiêu chuẩn',
-      compliance: 'Thực hiện dự án tuân thủ các tiêu chuẩn TCVN, IEC, ISA, IEEE, API, NFPA, DIN, ISO.',
+      compliance: 'Mọi dự án được thiết kế và thực hiện tuân thủ các tiêu chuẩn quốc gia và quốc tế.',
+      standardsLabel: 'Tiêu chuẩn',
+      practicesLabel: 'Thực hành kỹ thuật',
       tags: ['HAZOP', 'QA/QC', 'Kiểm soát chi phí'],
     },
     projects: {
@@ -413,6 +453,7 @@ export const content: Record<Lang, Dictionary> = {
       intro:
         'Kinh nghiệm của đội ngũ trải rộng các dự án dầu khí, điện, hóa chất, sản xuất, tòa nhà thông minh, nhà ở thông minh, tự động hóa và số hóa.',
       clientLabel: 'Khách hàng',
+      scopeLabel: 'Phạm vi',
       items: [
         { category: 'Đường sắt và giao thông', name: 'Tuyến đường sắt đô thị số 3 Hà Nội (Metro Line 3)', client: 'MRB | Liên danh Thales / Alstom', scope: 'Hệ thống viễn thông, ICS, ATS/SCADA, SCADA điện và BMS' },
         { category: 'Văn phòng thông minh', name: 'Tủ khóa thông minh và quản lý cơ sở vật chất Bosch', client: 'Bosch Global Software Company', scope: '6.000 tủ khóa thông minh, HVAC, phòng họp thông minh, an ninh' },
@@ -468,6 +509,10 @@ export const content: Record<Lang, Dictionary> = {
       email: 'Gửi email tới admin@vovsmart.net',
     },
     footer: {
+      about: 'Kỹ thuật và tích hợp hệ thống cho tự động hóa công nghiệp, tòa nhà thông minh và nhà máy thông minh – kết nối OT và IT vì một tương lai thông minh hơn.',
+      companyTitle: 'Công ty',
+      contactTitle: 'Liên hệ',
+      exploreTitle: 'Khám phá',
       rights: '© 2026 VOV Smart Technology JSC. Bảo lưu mọi quyền.',
       tags: ['Chuyển đổi số', 'Tự động hóa', 'Nhà máy thông minh'],
     },

@@ -15,15 +15,18 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
   const mapEmbed = `https://www.google.com/maps?q=${mapQuery}&hl=${lang}&z=16&output=embed`;
   const mapLink = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
   return (
-    <section className="py-20 md:py-24 px-4 sm:px-6 bg-white scroll-mt-24" id="contact" aria-labelledby="contact-title">
+    <section className="py-20 md:py-28 px-4 sm:px-6 bg-white scroll-mt-24" id="contact" aria-labelledby="contact-title">
       <div className="max-w-7xl mx-auto">
-        <div className="rounded-xl md:rounded-2xl p-8 sm:p-12 lg:p-20 text-white relative overflow-hidden bg-primary">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-accent/20 blur-[100px]" aria-hidden="true"></div>
+        <div className="rounded-lg p-5 sm:p-10 lg:p-16 text-white relative overflow-hidden bg-primary">
+          <div className="absolute inset-0 bg-blueprint opacity-60" aria-hidden="true"></div>
+          <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-accent/20 blur-[110px]" aria-hidden="true"></div>
 
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 relative z-10">
             <div>
-              <h2 id="contact-title" className="text-3xl md:text-4xl font-black mb-8">{t.contact.title}</h2>
-              <p className="text-slate-300 mb-12 text-lg">
+              <h2 id="contact-title" className="mb-6 font-display font-semibold text-[1.75rem] leading-[1.2] sm:text-4xl tracking-tight">
+                {t.contact.title}
+              </h2>
+              <p className="text-slate-300 mb-10 text-base sm:text-lg">
                 <span className="block">{SITE.legalNameUpper}</span>
                 <span className="block">
                   {t.contact.taxLabel}: {SITE.taxId}
@@ -120,7 +123,7 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
               id="contact-form"
               method="post"
               action="/api/sendInquiry"
-              className="relative space-y-6 bg-white/5 p-6 sm:p-8 rounded-xl border border-white/10"
+              className="relative space-y-6 bg-white/5 p-4 sm:p-8 rounded-xl border border-white/10"
               data-msg-sending={f.sending}
               data-msg-success={f.success}
               data-msg-error={f.error}

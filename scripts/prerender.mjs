@@ -31,14 +31,22 @@ const css = (await readFile(path.join(dist, cssHref), 'utf8')).trim();
 template = template.replace(cssTag, () => `<style>${css}</style>`);
 await rm(path.join(dist, cssHref));
 
-// 2) Tải trước phông chữ cần cho từng ngôn ngữ
+// 2) Tải trước phông chữ cần cho từng ngôn ngữ (Inter cho nội dung, Be Vietnam Pro cho tiêu đề)
 const assets = await readdir(path.join(dist, 'assets'));
-const font = (subset) => {
-  const f = assets.find((a) => a.startsWith(`inter-${subset}-wght-normal`) && a.endsWith('.woff2'));
-  if (!f) fail(`không thấy phông ${subset}`);
+const font = (prefix) => {
+  const f = assets.find((a) => a.startsWith(prefix) && a.endsWith('.woff2'));
+  if (!f) fail(`không thấy phông ${prefix}`);
   return `<link rel="preload" as="font" type="font/woff2" href="/assets/${f}" crossorigin>`;
 };
-const fontPreload = { en: [font('latin')], vi: [font('latin'), font('vietnamese')] };
+const fontPreload = {
+  en: [font('inter-latin-wght-normal'), font('be-vietnam-pro-latin-600-normal')],
+  vi: [
+    font('inter-latin-wght-normal'),
+    font('inter-vietnamese-wght-normal'),
+    font('be-vietnam-pro-latin-600-normal'),
+    font('be-vietnam-pro-vietnamese-600-normal'),
+  ],
+};
 
 // 3) Dựng từng trang
 for (const lang of LANGS) {

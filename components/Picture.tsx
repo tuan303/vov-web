@@ -36,4 +36,4 @@ export default function Picture({ base, widths, fallbackExt, sizes, alt, width, 
   );
 }
 
-export const heroPicture = { base: '/images/hero', widths: SITE.images.heroWidths, sizes: '(min-width: 1825px) 1825px, 100vw' };
+export const heroPicture = { base: '/images/hero', widths: SITE.images.heroWidths, sizes: SITE.images.heroSizes };

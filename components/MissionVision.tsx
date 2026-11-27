@@ -1,33 +1,33 @@
 import type { Dictionary } from '../content';
-import { Icon } from '../icons';
+import { Eyebrow } from './SectionHeader';
 
 export default function MissionVision({ t }: { t: Dictionary }) {
   return (
-    <section className="py-20 md:py-24 px-6 bg-primary text-white overflow-hidden relative">
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-accent/10 skew-x-12 translate-x-1/2" aria-hidden="true"></div>
+    <section className="relative overflow-hidden bg-primary text-white py-20 md:py-28 px-4 sm:px-6" aria-labelledby="vision-title">
+      <div className="absolute inset-0 bg-blueprint opacity-70" aria-hidden="true"></div>
 
-      <div className="max-w-7xl mx-auto relative z-10 grid md:grid-cols-2 gap-16">
-        <div>
-          <div className="flex items-center gap-4 mb-8">
-            <Icon name="visibility" className="w-12 h-12 text-accent" />
-            <h2 className="text-3xl md:text-4xl font-black italic uppercase">{t.mission.visionTitle}</h2>
-          </div>
-          <p className="text-xl leading-relaxed text-blue-100 font-light">{t.mission.vision}</p>
+      <div className="relative max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="lg:col-span-6">
+          <h2 id="vision-title">
+            <Eyebrow tone="dark">{t.mission.visionTitle}</Eyebrow>
+          </h2>
+          <p className="mt-6 font-display font-semibold text-xl sm:text-2xl leading-snug text-balance">{t.mission.vision}</p>
         </div>
 
-        <div>
-          <div className="flex items-center gap-4 mb-8">
-            <Icon name="rocket_launch" className="w-12 h-12 text-accent" />
-            <h2 className="text-3xl md:text-4xl font-black italic uppercase">{t.mission.missionTitle}</h2>
-          </div>
-          <ul className="space-y-6">
-            {t.mission.missions.map((m) => (
-              <li key={m} className="flex items-start gap-4">
-                <span className="w-2 h-2 bg-accent rounded-full mt-3 flex-shrink-0" aria-hidden="true"></span>
-                <span className="text-lg text-blue-100">{m}</span>
+        <div className="lg:col-span-6">
+          <h2>
+            <Eyebrow tone="dark">{t.mission.missionTitle}</Eyebrow>
+          </h2>
+          <ol className="mt-6 border-y border-white/10 divide-y divide-white/10">
+            {t.mission.missions.map((m, i) => (
+              <li key={m} className="flex gap-5 py-5">
+                <span className="w-6 shrink-0 pt-1 font-display text-sm font-semibold tabular-nums text-signal" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className="text-base sm:text-lg leading-relaxed text-blue-50/90">{m}</span>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </div>
     </section>
