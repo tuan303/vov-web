@@ -18,7 +18,7 @@ Khi sửa nội dung đáng kể, đổi `CONTENT_UPDATED` sang ngày sửa đ�
 ## Cách website hoạt động
 
 - Lúc build, mọi trang được **dựng sẵn thành HTML hoàn chỉnh**: Google và các công cụ tìm kiếm đọc được toàn bộ nội dung ngay, không phải chờ JavaScript.
-- Trang không còn biểu mẫu liên hệ (đã bỏ phần "Get in Touch"); nút **Liên hệ** trên menu mở email tới `SITE.email`.
+- Trên trình duyệt chỉ có một file JavaScript dưới 1 KB (`client.ts`) để gửi biểu mẫu liên hệ. Nếu trình duyệt tắt JavaScript, biểu mẫu vẫn gửi được.
 - Giao diện dùng Tailwind được biên dịch sẵn và nhúng thẳng vào trang; phông Inter và biểu tượng được lưu ngay trong dự án, không tải từ máy chủ ngoài.
 - Ảnh nằm trong `public/images/`, mỗi ảnh có nhiều cỡ (WebP cho trình duyệt mới, JPEG/PNG cho trình duyệt cũ). Khi thay banner cần tạo lại đủ các cỡ với **đúng tên file cũ** (`hero-640/800/960/1280/1825`, `og-image.jpg`).
 - **Logo** lấy từ `https://www.vovsmart.net/picture/VOVH.png` (máy chủ tài liệu document.vovsmart.net). Muốn đổi logo chỉ cần thay file `VOVH.png` trên máy chủ tài liệu, không phải sửa code. Link này khai báo một chỗ duy nhất trong `content.ts` (`SITE.images.logo`).
@@ -32,17 +32,17 @@ Khi sửa nội dung đáng kể, đổi `CONTENT_UPDATED` sang ngày sửa đ�
 | `icons.tsx` | Biểu tượng nhúng dạng SVG |
 | `seo.ts` | Thẻ tiêu đề, mô tả, khai báo ngôn ngữ, dữ liệu có cấu trúc cho Google |
 | `scripts/prerender.mjs` | Bước dựng trang tĩnh và tạo `sitemap.xml` |
-| `api/sendInquiry.ts` | Hàm gửi email liên hệ qua Microsoft 365 (hiện không còn biểu mẫu nào dùng) |
+| `api/sendInquiry.ts` | Hàm gửi email liên hệ qua Microsoft 365 |
 | `public/` | Ảnh, biểu tượng trang, `robots.txt`, `llms.txt` |
 | `tests/` | Kiểm thử tự động |
 | `vercel.json` | Cấu hình Vercel: chuyển hướng tên miền phụ, bộ nhớ đệm, đường dẫn tài liệu |
 
 Các file `components/About.tsx`, `CoreValues.tsx`, `Expertise.tsx` và thư mục `functions/`, `firebase.json` là phần cũ, hiện **không dùng**.
 
-## Hàm gửi liên hệ – biến môi trường trên Vercel
+## Biểu mẫu liên hệ – biến môi trường trên Vercel
 
-Biểu mẫu liên hệ đã được gỡ khỏi trang; hàm `api/sendInquiry.ts` vẫn giữ lại để có thể bật lại sau.
-Biến môi trường của hàm: `MS_GRAPH_TENANT_ID`, `MS_GRAPH_CLIENT_ID`, `MS_GRAPH_CLIENT_SECRET`, `MS_GRAPH_SENDER`, `CONTACT_RECIPIENT`.
+Giữ nguyên như trước: `MS_GRAPH_TENANT_ID`, `MS_GRAPH_CLIENT_ID`, `MS_GRAPH_CLIENT_SECRET`, `MS_GRAPH_SENDER`, `CONTACT_RECIPIENT`.
+Biểu mẫu có ô bẫy chống thư rác: thư do máy tự động gửi bị bỏ qua, không tốn lượt gửi email.
 
 ## Lệnh (chỉ cần khi chạy trên máy, cần Node.js 20 trở lên)
 
