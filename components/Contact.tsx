@@ -2,7 +2,7 @@ import { SITE, type Dictionary, type Lang } from '../content';
 import { Icon } from '../icons';
 
 const inputClass =
-  'w-full bg-white/5 border border-white/20 rounded-xl p-4 text-white placeholder:text-slate-400 focus:ring-2 focus:ring-accent focus:border-accent outline-none';
+  'w-full bg-white/5 border border-white/20 rounded-md p-4 text-white placeholder:text-slate-400 focus:ring-2 focus:ring-accent focus:border-accent outline-none';
 const labelClass = 'block text-xs font-bold uppercase text-slate-300 mb-2';
 const chipClass =
   'rounded-full border border-white/25 px-2.5 py-0.5 text-xs font-bold text-slate-200 hover:bg-white/10 hover:text-white transition-colors';
@@ -17,7 +17,7 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
   return (
     <section className="py-20 md:py-24 px-4 sm:px-6 bg-white scroll-mt-24" id="contact" aria-labelledby="contact-title">
       <div className="max-w-7xl mx-auto">
-        <div className="rounded-[2rem] md:rounded-[3rem] p-8 sm:p-12 lg:p-20 text-white relative overflow-hidden bg-primary">
+        <div className="rounded-xl md:rounded-2xl p-8 sm:p-12 lg:p-20 text-white relative overflow-hidden bg-primary">
           <div className="absolute top-0 right-0 w-64 h-64 bg-accent/20 blur-[100px]" aria-hidden="true"></div>
 
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 relative z-10">
@@ -32,7 +32,7 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
 
               <ul className="space-y-8">
                 <li className="flex items-center gap-6">
-                  <span className="w-12 h-12 shrink-0 bg-white/10 rounded-xl flex items-center justify-center">
+                  <span className="w-12 h-12 shrink-0 bg-white/10 rounded-md flex items-center justify-center">
                     <Icon name="mail" className="w-6 h-6 text-accent" />
                   </span>
                   <span>
@@ -43,7 +43,7 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
                   </span>
                 </li>
                 <li className="flex items-center gap-6">
-                  <span className="w-12 h-12 shrink-0 bg-white/10 rounded-xl flex items-center justify-center">
+                  <span className="w-12 h-12 shrink-0 bg-white/10 rounded-md flex items-center justify-center">
                     <Icon name="call" className="w-6 h-6 text-accent" />
                   </span>
                   <span>
@@ -62,7 +62,7 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
                   </span>
                 </li>
                 <li className="flex items-center gap-6">
-                  <span className="w-12 h-12 shrink-0 bg-white/10 rounded-xl flex items-center justify-center">
+                  <span className="w-12 h-12 shrink-0 bg-white/10 rounded-md flex items-center justify-center">
                     <Icon name="language" className="w-6 h-6 text-accent" />
                   </span>
                   <span>
@@ -85,7 +85,7 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
                   </span>
                 </li>
                 <li className="flex items-center gap-6">
-                  <span className="w-12 h-12 shrink-0 bg-white/10 rounded-xl flex items-center justify-center">
+                  <span className="w-12 h-12 shrink-0 bg-white/10 rounded-md flex items-center justify-center">
                     <Icon name="location_on" className="w-6 h-6 text-accent" />
                   </span>
                   <span>
@@ -104,7 +104,7 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
               </ul>
 
               {/* Bản đồ Google Maps: chỉ tải khi khách cuộn tới gần (không làm chậm trang) */}
-              <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+              <div className="mt-10 overflow-hidden rounded-lg border border-white/10 bg-white/5">
                 <iframe
                   title={t.contact.mapTitle}
                   src={mapEmbed}
@@ -120,7 +120,7 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
               id="contact-form"
               method="post"
               action="/api/sendInquiry"
-              className="relative space-y-6 bg-white/5 p-6 sm:p-8 rounded-3xl border border-white/10"
+              className="relative space-y-6 bg-white/5 p-6 sm:p-8 rounded-xl border border-white/10"
               data-msg-sending={f.sending}
               data-msg-success={f.success}
               data-msg-error={f.error}
@@ -178,7 +178,7 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
               <div>
                 <label htmlFor="contact-code" className={labelClass}>{f.captcha}</label>
                 <div className="flex items-stretch gap-3 mb-3">
-                  <div className="flex-1 min-w-0 flex items-center justify-center h-[70px] rounded-xl bg-[#eef0f2] overflow-hidden">
+                  <div className="flex-1 min-w-0 flex items-center justify-center h-[70px] rounded-md bg-[#eef0f2] overflow-hidden">
                     <img
                       data-captcha-image
                       src={CAPTCHA_SRC}
@@ -195,7 +195,7 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
                     data-captcha-refresh
                     title={f.captchaRefresh}
                     aria-label={f.captchaRefresh}
-                    className="hidden shrink-0 w-12 items-center justify-center rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 transition-colors"
+                    className="hidden shrink-0 w-12 items-center justify-center rounded-md border border-white/20 bg-white/10 hover:bg-white/20 transition-colors"
                   >
                     <Icon name="refresh" className="w-6 h-6 text-accent" />
                   </button>
@@ -214,14 +214,14 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
                   className={inputClass + ' uppercase tracking-[0.3em] placeholder:normal-case placeholder:tracking-normal'}
                   placeholder={f.captchaPlaceholder}
                 />
-                <p id="contact-code-hint" className="mt-2 rounded-lg bg-white/5 px-3 py-2 text-sm text-slate-300">
+                <p id="contact-code-hint" className="mt-2 rounded-md bg-white/5 px-3 py-2 text-sm text-slate-300">
                   {f.captchaHint}
                 </p>
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-accent-ink hover:bg-[#0052AB] disabled:opacity-60 disabled:cursor-not-allowed p-4 rounded-xl font-bold transition-colors"
+                className="w-full bg-accent-ink hover:bg-[#0052AB] disabled:opacity-60 disabled:cursor-not-allowed p-4 rounded-md font-bold transition-colors"
               >
                 {f.submit}
               </button>
@@ -232,24 +232,24 @@ export default function Contact({ lang, t }: { lang: Lang; t: Dictionary }) {
                 role="status"
                 aria-live="polite"
                 hidden
-                className="rounded-xl border px-4 py-3 text-sm font-semibold data-[state=success]:border-emerald-400/40 data-[state=success]:bg-emerald-400/10 data-[state=success]:text-emerald-100 data-[state=error]:border-red-400/40 data-[state=error]:bg-red-400/10 data-[state=error]:text-red-100"
+                className="rounded-md border px-4 py-3 text-sm font-semibold data-[state=success]:border-emerald-400/40 data-[state=success]:bg-emerald-400/10 data-[state=success]:text-emerald-100 data-[state=error]:border-red-400/40 data-[state=error]:bg-red-400/10 data-[state=error]:text-red-100"
               ></p>
               {/* Thông báo khi trình duyệt không chạy JavaScript (máy chủ chuyển về #contact-sent / #contact-failed) */}
               <p
                 id="contact-sent"
-                className="hidden target:block rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-3 text-sm font-semibold text-emerald-100"
+                className="hidden target:block rounded-md border border-emerald-400/40 bg-emerald-400/10 px-4 py-3 text-sm font-semibold text-emerald-100"
               >
                 {f.success}
               </p>
               <p
                 id="contact-failed"
-                className="hidden target:block rounded-xl border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm font-semibold text-red-100"
+                className="hidden target:block rounded-md border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm font-semibold text-red-100"
               >
                 {f.error}
               </p>
               <p
                 id="contact-badcode"
-                className="hidden target:block rounded-xl border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm font-semibold text-red-100"
+                className="hidden target:block rounded-md border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm font-semibold text-red-100"
               >
                 {f.captchaError}
               </p>

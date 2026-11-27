@@ -14,7 +14,7 @@ export default function Team({ t }: { t: Dictionary }) {
 
         <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {t.team.members.map((m) => (
-            <li key={m.role} className="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100">
+            <li key={m.role} className="bg-white p-8 rounded-xl shadow-sm border border-slate-100">
               <div
                 className="w-20 h-20 bg-primary rounded-full mb-6 flex items-center justify-center text-white text-2xl font-bold"
                 aria-hidden="true"

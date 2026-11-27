@@ -16,10 +16,10 @@ export default function Services({ t }: { t: Dictionary }) {
           {t.services.groups.map((service) => (
             <article
               key={service.title}
-              className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-shadow"
+              className="bg-white p-8 rounded-xl shadow-sm border border-slate-100 hover:shadow-xl transition-shadow"
             >
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 shrink-0 bg-blue-50 rounded-2xl flex items-center justify-center">
+                <div className="w-16 h-16 shrink-0 bg-blue-50 rounded-lg flex items-center justify-center">
                   <Icon name={service.icon} className="w-8 h-8 text-accent" />
                 </div>
                 <h3 className="text-xl font-bold text-primary">{service.title}</h3>
@@ -36,7 +36,7 @@ export default function Services({ t }: { t: Dictionary }) {
           ))}
         </div>
 
-        <div className="mt-16 p-8 bg-primary rounded-[2rem] text-white">
+        <div className="mt-16 p-8 bg-primary rounded-xl text-white">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8">
             <div>
               <h3 className="text-2xl font-bold mb-2">{t.services.complianceTitle}</h3>

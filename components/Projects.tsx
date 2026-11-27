@@ -19,7 +19,7 @@ export default function Projects({ t }: { t: Dictionary }) {
           {t.projects.items.map((project) => (
             <article
               key={project.name}
-              className="group p-8 bg-slate-50 rounded-3xl hover:bg-primary transition-colors duration-300"
+              className="group p-8 bg-slate-50 rounded-xl hover:bg-primary transition-colors duration-300"
             >
               <p className="inline-block px-3 py-1 rounded-full bg-blue-100 text-accent-ink text-xs font-bold uppercase mb-4 group-hover:bg-white/20 group-hover:text-white">
                 {project.category}

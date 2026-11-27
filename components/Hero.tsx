@@ -24,13 +24,13 @@ export default function Hero({ t }: { t: Dictionary }) {
         <div className="flex flex-wrap gap-4">
           <a
             href="#services"
-            className="px-7 py-4 bg-accent-ink hover:bg-[#0052AB] text-white font-bold rounded-lg transition-colors"
+            className="px-7 py-4 bg-accent-ink hover:bg-[#0052AB] text-white font-bold rounded-md transition-colors"
           >
             {t.hero.ctaServices}
           </a>
           <a
             href="#projects"
-            className="px-7 py-4 border border-white/40 hover:bg-white/10 text-white font-bold rounded-lg transition-colors"
+            className="px-7 py-4 border border-white/40 hover:bg-white/10 text-white font-bold rounded-md transition-colors"
           >
             {t.hero.ctaProjects}
           </a>

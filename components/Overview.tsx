@@ -32,12 +32,12 @@ export default function Overview({ t }: { t: Dictionary }) {
           {tiles.map((icon) => (
             <div
               key={icon}
-              className="aspect-square bg-slate-100 rounded-2xl flex items-center justify-center p-4 group hover:bg-primary transition-colors"
+              className="aspect-square bg-slate-100 rounded-lg flex items-center justify-center p-4 group hover:bg-primary transition-colors"
             >
               <Icon name={icon} className="w-9 h-9 text-primary group-hover:text-white" />
             </div>
           ))}
-          <div className="col-span-3 mt-4 p-8 bg-blue-50 rounded-3xl">
+          <div className="col-span-3 mt-4 p-8 bg-blue-50 rounded-xl">
             <p className="italic text-slate-600 text-center">“{t.overview.quote}”</p>
           </div>
         </div>
